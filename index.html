@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Manual MySQL</title>
+
+        <!-- Meu Estilo -->
+        <link rel="stylesheet" href="./css/style.css">
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+
+    </head>
+
+    <!-- Body -->
+    <body>
+        <!-- Header -->
+        <header>
+            <!-- Hgroup -->
+            <hgroup>
+                <h1>Manual MySQL</h1>
+                <h2>(Tabelas)</h2>
+            </hgroup>
+        </header>
+
+        <!-- Main -->
+        <main>
+            <article>
+                <h2>MySQL</h2>
+                <p>Textinho base</p>
+            <article>
+                <section>
+                    <h2>Inicialização</h2>
+
+                    <p>
+                        Para começar o trabalho com o MySQL, é preciso que abra dois softwares: 
+                        <b>XAMPP</b> e o <b>HeidiSQL</b>.
+                    </p>
+
+                    <figure>
+                        <img src="./img/app1.png" alt="Aplicativo (1) para usar MySQL">
+                        <img src="./img/app2.png" alt="Aplicativo (2) para usar MySQL">
+                    </figure>
+                </section>
+
+                <section>
+                    <h3>XAMPP</h3>
+                    <p>
+                        Abra o aplicativo do XAMPP e pressione em <i>'start'</i> no módulo do <b>MySQL</b>. 
+                    </p>
+    
+                    <figure>
+                        <img src="./img/XAMPP.png" alt="XAMPP">
+                    </figure>
+    
+                    <p>
+                        Assim que pressionar, o status do MySQL estará pronto pra uso.
+                    </p>
+    
+                    <figure>
+                        <img src="./img/MySQL - Status.png" alt="Status 'ON' do MySQL">
+                    </figure>
+                </section>
+
+                <section>
+                    <h3>HeidiSQL</h3>
+
+                    <p>
+                        Agora no <b>HeidiSQL</b>, clique no botão inferior esquerdo, escrito <i>'+ Nova'</i>.
+                    </p>
+
+                    <figure>
+                        <img src="./img/HeidiSQL.png" alt="HeidiSQL">
+                    </figure>
+
+                    <p>
+                        O Heidi criará uma nova sessão, que permitirá que você troque de nome. 
+                        Troque o nome para <i>'LocalHost'</i>. Após a renomeação, aperte em abrir no
+                        canto inferior direito.
+                    </p>
+
+                    <figure>
+                        <img src="./img/HeidiSQL - Criando sessao.png" alt="Criando sessão no HeidiSQL">
+                    </figure>
+
+                    <p>
+                        Após essas etapas o HeidiSQL estará pronto para uso.
+                    </p>
+
+                    <figure>
+                        <img src="./img/HeidiSQL - Pronto.png" alt="HeidiSQL pronto para uso">
+                    </figure>
+                </section>
+
+            </article>
+
+            <article>
+                <section>
+                    <h2>Comandos</h2>
+
+                    <p>
+                        Para realmente começar o uso do MySQL por linha de código,
+                        volte para o XAMPP e acesse <i>Shell</i>, terceira opção da 
+                        coluna direita.
+                    </p>
+
+                    <figure>
+                        <img src="" alt="">
+                    </figure>
+
+                    <h4>Por Linha de Código</h4>
+
+                    <p>
+                        Ele abrirá o <b>CMD</b> (Shell). No Shell, coloque a seguinte linha de código:
+                    </p>
+
+                    <span id="code">mysql -u root</span>
+
+                    <p>
+                        O MySQL por linha de código está pronto para uso.
+                    </p>
+
+                    <figure>
+                        <img src="./img/cmd.png" alt="MariaDB no CMD">
+                    </figure>
+                </section>
+
+                <section>
+                    <!-- DDL -->
+                    <h3>DDL (Data Definition Language)</h3>
+
+                    <!-- CREATE DATABASE -->
+                    <h4>CREATE DATABASE</h4>
+
+                    <span id="code">CREATE DATABASE iscola_SQL;</span>
+
+                    <figure>
+                        <img src="./img/create database.png" alt="CREATE DATABASE no Shell MySQL">
+                    </figure>
+
+                    <!-- USE -->
+                    <h4>USE</h4>
+
+                    <span id="code">USE iscola_SQL;</span>
+
+                    <figure>
+                        <img src="./img/use.png" alt="USE no Shell MySQL">
+                    </figure>
+
+                    <!-- CREATE TABLE -->
+                    <h4>CREATE TABLE</h4>
+
+                    <span id="code">CREATE TABLE pais (id INT PRIMARY KEY, estado VARCHAR(15) NOT NULL);</span>
+
+                    <figure>
+                        <img src="./img/create table.png" alt="CREATE TABLE no Shell MySQL">
+                    </figure>
+
+                    <!-- ALTER TABLE -->
+                    <h4>ALTER TABLE</h4>
+
+                    <span id="code">ALTER TABLE pais ADD capital VARCHAR(15) NOT NULL;</span>
+
+                    <figure>
+                        <img src="./img/alter table.png" alt="ALTER TABLE no Shell MySQL">
+                    </figure>
+                    
+                    <!-- DROP COLUMN -->
+                    <h4>DROP COLUMN</h4>
+
+                    <span id="code">ALTER TABLE pais DROP COLUMN id;</span>
+
+                    <figure>
+                        <img src="./img/drop column.png" alt="DROP COLUMN no Shell MySQL">
+                    </figure>
+
+                    <!-- DESCRIBE -->
+                    <h4>DESCRIBE</h4>
+                    
+                    <span id="code">DESCRIBE pais;</span>
+
+                    <figure>
+                        <img src="./img/describe.png" alt="DESCRIBE no Shell MySQL">
+                    </figure>
+                </section>
+
+                <section>
+                    <!-- DML -->
+                    <h3>DML (Data Manipulation Language)</h3>
+
+                    <!-- INSERT INTO -->
+                    <h4>INSERT INTO</h4>
+
+                    <span id="code">INSERT INTO pais (estado, cidade) VALUES 
+                        ('São Paulo', 'São Paulo'), ('Rio de Janeiro', 'Rio de 
+                        Janeiro'), ('Santa Catarina', 'Balneário Camburiú');</span>
+
+                    <figure>
+                        <img src="./img/insert into.png" alt="INSERT INTO no Shell MySQL">
+                    </figure>
+                    
+                    <!-- UPDATE -->
+                    <h4>UPDATE</h4>
+
+                    <span id="code">UPDATE pais SET estado = 'Paraná';</span>
+
+                    <figure>
+                        <img src="./img/update.png" alt="UPDATE no Shell MySQL">
+                    </figure>
+
+                    <!-- DELETE FROM -->
+                    <h4>DELETE FROM</h4>
+
+                    <span id="code">DELETE FROM pais;</span>
+
+                    <figure>
+                        <img src="./img/delete from.png" alt="DELETE FROM no Shell MySQL">
+                    </figure>
+                </section>
+
+                <section>
+                    <!-- Cláusulas de Filtro -->
+                    <h3>DML (Data Manipulation Language)</h3>
+
+                    <!-- WHERE -->
+                    <h4>WHERE</h4>
+
+                    <span id="code">DELETE FROM pais WHERE 'S%';</span>
+
+                    <figure>
+                        <img src="./img/where-not.png" alt="WHERE no Shell MySQL">
+                    </figure>
+                    
+                    <!-- AND, OR, NOT -->
+                    <h4>AND, OR, NOT</h4>
+
+                    <span id="code">SELECT * FROM pais WHERE estado = 'São Paulo' AND cidade = 'São Paulo';</span>
+
+                    <figure>
+                        <img src="./img/and.png" alt="AND no Shell MySQL">
+                    </figure>
+
+                    <span id="code">SELECT * FROM pais WHERE estado = 'São Paulo' OR cidade = 'São Paulo';</span>
+
+                    <figure>
+                        <img src="./img/or.png" alt="OR no Shell MySQL">
+                    </figure>
+
+                    <span id="code">SELECT * FROM pais WHERE NOT estado = 'São Paulo';</span>
+
+                    <figure>
+                        <img src="./img/where-not.png" alt="NOT no Shell MySQL">
+                    </figure>
+
+                    <!-- LIKE -->
+                    <h4>LIKE</h4>
+
+                    <span id="code">SELECT * FROM pais WHERE cidade LIKE 'S%';</span>
+
+                    <figure>
+                        <img src="./img/like.png" alt="LIKE no Shell MySQL">
+                    </figure>
+                </section>
+
+                <section>
+                    <!-- SELECT -->
+                    <h4>SELECT</h4>
+
+                    <span id="code">SELECT * FROM pais;</span>
+
+                    <figure>
+                        <img src="./img/select.png" alt="SELECT no Shell MySQL">
+                    </figure>
+                </section>
+            </article>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>
+                <i>Autoria: Isaac Iuri Alves de Oliveira - 04/09/2025</i>
+            </p>
+        </footer>
+    </body>
+</html>
